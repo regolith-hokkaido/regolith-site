@@ -2,7 +2,7 @@
 # ↓ GitHub のユーザー名とリポジトリ名に書き換えてください（例: mukai/regolith-site）
 backend:
   name: github
-  repo: YOUR_GITHUB_USER/YOUR_REPO
+  repo: qimmrtmnr17/regolith-site
   branch: main
   base_url: https://api.netlify.com
   auth_endpoint: auth
