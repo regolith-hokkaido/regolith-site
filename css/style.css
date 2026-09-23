@@ -1804,3 +1804,35 @@ body.page-in { animation: pageIn .9s cubic-bezier(.2,.8,.2,1) both; }
   .nowrap-sp { display: none; }
   .wrap-sp { display: inline; }
 }
+
+/* ---------- スマホでの文章の読みやすさ ---------- */
+@media (max-width: 600px) {
+  /* 本文：行間を少し詰めて、文字を読みやすい大きさに */
+  .message__body p, .policy__sec p, .policy__sec li, .policy__intro, .page-hero__lead,
+  .sec-head__lead, .support__text, .merit__text, .career__text, .strength__text,
+  .cta__lead, .video-block__lead, .access__text, .side__text, .creed__text, .about__text {
+    font-size: 15px; line-height: 1.95; letter-spacing: .01em;
+  }
+  .message__body p + p { margin-top: 14px; }
+
+  /* 短い見出し・キャッチは、言葉の切れ目で折り返す（対応ブラウザのみ） */
+  .message__lead, .sec-head__lead, .cta__title, .about__title, .creed__text,
+  .support__title, .career__title, .merit__title, .side__text {
+    word-break: auto-phrase;
+  }
+
+  /* 挨拶の見出しは改行を活かし、1文字だけ次の行に落ちないようにする */
+  .message__body .message__lead { font-size: 20px; line-height: 1.75; letter-spacing: .01em; margin-bottom: 20px; }
+  .message__lead br { display: inline; }
+
+  /* 長い社名は小さめにして2行に収める */
+  .profile__row dd { font-size: 14px; line-height: 1.8; }
+  .message__body .message__sign { font-size: 14px; line-height: 1.85; }
+  .message__sign b { font-size: 18px; }
+}
+
+/* 社長挨拶の署名：右寄せのまま、行の先頭をそろえる */
+.message__sign { text-align: left; width: fit-content; margin-left: auto; }
+
+/* 署名の氏名は右づめ */
+.message__name { display: block; text-align: right; }
