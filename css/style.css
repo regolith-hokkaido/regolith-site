@@ -1851,3 +1851,6 @@ body.page-in { animation: pageIn .9s cubic-bezier(.2,.8,.2,1) both; }
 
 /* スマホでの研修動画を少し小さく */
 @media (max-width: 600px) { .video-block__media { max-width: 260px; } }
+
+/* セクション見出しを h2 にしたときの余白調整 */
+h2.sec-head__ja { margin-bottom: 0; }
