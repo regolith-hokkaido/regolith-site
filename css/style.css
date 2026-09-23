@@ -1854,3 +1854,26 @@ body.page-in { animation: pageIn .9s cubic-bezier(.2,.8,.2,1) both; }
 
 /* セクション見出しを h2 にしたときの余白調整 */
 h2.sec-head__ja { margin-bottom: 0; }
+
+/* ---------- スマホ：1〜2文字だけ次の行に落ちるのを防ぐ ---------- */
+@media (max-width: 600px) {
+  /* 最終行が極端に短くならないよう調整（対応ブラウザ） */
+  main p, main li, main dd, main dt, main h1, main h2, main h3 { text-wrap: pretty; }
+
+  /* セクション見出しを少し小さく（長い見出しが2行に割れないように） */
+  .sec-head__ja { font-size: 24px; line-height: 1.55; }
+  .page-hero__title { font-size: 26px; line-height: 1.55; }
+
+  /* 箇条書き・一覧の文字を少し小さく */
+  .profile__list li, .profile__row dd, .profile__row dt { font-size: 13.5px; line-height: 1.85; }
+  .flow li { font-size: 14px; }
+  .step__text { font-size: 13.5px; }
+}
+@media (max-width: 600px) {
+  /* 短い文は2行に均等割り（端末を問わず、最終行が1〜2文字になるのを防ぐ） */
+  .flow li, .profile__list li, .profile__row dd, .profile__row dt,
+  .support__item b, .support__item span, .merit__title, .support__title,
+  .career__title, .link-card__title, .sec-head__ja, .page-hero__title,
+  .cta__title, .about__title, .sub-title { text-wrap: balance; }
+  .page-hero__title { font-size: 24px; }
+}
