@@ -1778,3 +1778,12 @@ body.page-in { animation: pageIn .9s cubic-bezier(.2,.8,.2,1) both; }
 }
 /* 社長挨拶の写真：新しい比率に合わせる */
 .message__photo { aspect-ratio: 620 / 944; }
+/* 七訓：長い言葉でもずれないように */
+.creed--7 .creed__item { grid-template-columns: 190px 1fr; align-items: start; }
+.creed--7 .creed__word { white-space: nowrap; }
+.creed--7 .creed__text { padding-top: .35em; }
+@media (max-width: 600px) {
+  .creed--7 .creed__item { display: block; padding: 16px 0; }
+  .creed--7 .creed__word { margin-bottom: 6px; }
+  .creed--7 .creed__text { padding-top: 0; }
+}
