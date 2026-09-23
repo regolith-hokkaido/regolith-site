@@ -12,7 +12,7 @@
     intro.className = 'intro';
     intro.innerHTML = `
       <div class="intro__inner">
-        <img class="intro__logo" src="images/logo.png" alt="" width="740" height="147">
+        <img class="intro__logo" src="images/logo-on-dark.png" alt="" width="740" height="147">
         <p class="intro__text">次世代のエネルギーを、もっと身近に。</p>
       </div>`;
     document.body.appendChild(intro);
