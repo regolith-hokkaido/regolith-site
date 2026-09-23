@@ -1745,3 +1745,36 @@ body.page-in { animation: pageIn .9s cubic-bezier(.2,.8,.2,1) both; }
   .about__title br { display: block; }
   .about__title { font-size: 22px; line-height: 1.8; }
 }
+/* 1ページ目のボタンを、周りとバランスの取れた大きさに */
+.btn--xl { min-height: 60px; padding: 0 34px; font-size: 17px; letter-spacing: .04em; }
+.btn--xl svg { width: 18px; height: 18px; }
+.hero--theme .hero__actions { gap: 16px; margin-top: 36px; }
+.hero--theme { padding-bottom: 130px; }
+.hero--theme .hero__scroll { bottom: 30px; }
+@media (max-width: 600px) {
+  .btn--xl { min-height: 56px; font-size: 16px; padding: 0 22px; }
+  .hero--theme { padding-bottom: 96px; }
+  .hero--theme .hero__actions { gap: 10px; margin-top: 26px; }
+}
+
+/* ---------- 企業理念（七訓） ---------- */
+.creed__heading {
+  margin-top: 56px; text-align: center; font-family: var(--font-serif); font-weight: 600;
+  font-size: clamp(26px, 3.2vw, 38px); letter-spacing: .3em; text-indent: .3em;
+  background: linear-gradient(100deg, #f0dcae, var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.creed--7 { margin-top: 28px; grid-template-columns: repeat(2, 1fr); gap: 0 56px; }
+.creed--7 .creed__item { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 20px; padding: 22px 0; text-align: left; }
+.creed--7 .creed__word { font-size: clamp(20px, 2.2vw, 26px); letter-spacing: .06em; }
+.creed--7 .creed__text { margin-top: 0; font-size: 15px; line-height: 1.9; }
+.about__title mark { font-size: .82em; }
+@media (max-width: 900px) { .creed--7 { grid-template-columns: 1fr; gap: 0; } }
+@media (max-width: 600px) {
+  .creed__heading { margin-top: 36px; }
+  .creed--7 .creed__item { grid-template-columns: 110px 1fr; gap: 12px; padding: 18px 0; }
+  .creed--7 .creed__word { font-size: 18px; }
+  .creed--7 .creed__text { font-size: 14px; }
+  .about__title mark { font-size: .78em; }
+}
+/* 社長挨拶の写真：新しい比率に合わせる */
+.message__photo { aspect-ratio: 620 / 944; }
