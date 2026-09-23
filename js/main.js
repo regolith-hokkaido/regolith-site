@@ -67,3 +67,86 @@
   }, { threshold: 0.15 });
   targets.forEach((el) => io.observe(el));
 })();
+
+// 躍動感：先頭バナーをスクロールに合わせてゆっくり動かす
+(() => {
+  const banner = document.querySelector('.hero__banner');
+  if (!banner || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let ticking = false;
+  const update = () => {
+    const y = Math.min(window.scrollY, 600);
+    banner.style.transform = `translate3d(0, ${y * 0.06}px, 0) scale(${1 + y * 0.00008})`;
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  }, { passive: true });
+})();
+
+// アニメーション風：見出しの一文字ずつ表示・順番に出るカード・スクロール量の表示
+(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // 1. スクロールの進み具合を上部のバーで表示
+  const bar = document.createElement('div');
+  bar.className = 'scroll-bar';
+  document.body.appendChild(bar);
+  const onScroll = () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = `scaleX(${h > 0 ? window.scrollY / h : 0})`;
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // 2. 見出しを一文字ずつに分ける（<em> や <br> はそのまま残す）
+  const splitChars = (el) => {
+    if (el.dataset.split) return;
+    el.dataset.split = '1';
+    let i = 0;
+    const walk = (node) => {
+      [...node.childNodes].forEach((child) => {
+        if (child.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          [...child.textContent].forEach((ch) => {
+            if (ch === '\n' || ch === ' ') { frag.appendChild(document.createTextNode(ch)); return; }
+            const span = document.createElement('span');
+            span.className = 'char';
+            span.textContent = ch;
+            span.style.transitionDelay = `${i * 0.035}s`;
+            i += 1;
+            frag.appendChild(span);
+          });
+          child.replaceWith(frag);
+        } else if (child.nodeType === 1 && !child.classList.contains('char')) {
+          walk(child);
+        }
+      });
+    };
+    walk(el);
+  };
+
+  const headings = document.querySelectorAll('.page-hero__title, .sec-head__ja, .about__title, .detail__title, .cta__title, .video-block__title');
+  headings.forEach(splitChars);
+
+  // 3. 並んだカードを順番に出す
+  document.querySelectorAll('.merits, .links, .creed, .news, .supports, .flow, .process, .targets, .services').forEach((group) => {
+    [...group.children].forEach((child, idx) => {
+      child.classList.remove('reveal', 'is-visible', 'reveal-d1', 'reveal-d2', 'reveal-d3');
+      child.classList.add('stagger');
+      child.style.transitionDelay = `${Math.min(idx, 8) * 0.08}s`;
+    });
+  });
+
+  // 4. 画面に入ったら動かす
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('in-view');
+      io.unobserve(entry.target);
+    });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.page-hero__title, .sec-head__ja, .about__title, .detail__title, .cta__title, .video-block__title, .stagger, .sec-head, .message__photo, .video-block__media').forEach((el) => io.observe(el));
+})();
