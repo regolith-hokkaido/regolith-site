@@ -1787,3 +1787,20 @@ body.page-in { animation: pageIn .9s cubic-bezier(.2,.8,.2,1) both; }
   .creed--7 .creed__word { margin-bottom: 6px; }
   .creed--7 .creed__text { padding-top: 0; }
 }
+
+/* スマホでの先頭ボタンを小さめに */
+@media (max-width: 600px) {
+  .btn--xl { min-height: 46px; font-size: 14px; padding: 0 18px; letter-spacing: .02em; width: auto; }
+  .btn--xl svg { width: 15px; height: 15px; }
+  .hero--theme .hero__actions { gap: 10px; margin-top: 24px; }
+}
+@media (max-width: 600px) {
+  .hero--theme .hero__actions .btn--xl { width: auto; flex: 0 0 auto; }
+}
+
+/* スマホでは社名を2段にする */
+.wrap-sp { display: none; }
+@media (max-width: 600px) {
+  .nowrap-sp { display: none; }
+  .wrap-sp { display: inline; }
+}
