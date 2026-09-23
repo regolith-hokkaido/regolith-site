@@ -1836,3 +1836,15 @@ body.page-in { animation: pageIn .9s cubic-bezier(.2,.8,.2,1) both; }
 
 /* 署名の氏名は右づめ */
 .message__name { display: block; text-align: right; }
+
+/* 研修の集合写真 */
+.training-photo { margin: 44px 0 0; }
+.training-photo img { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
+@media (max-width: 600px) { .training-photo { margin-top: 28px; } }
+
+/* 集合写真：スマホでは文章の間、PCでは動画の下に置く */
+.training-photo--sp { display: none; }
+@media (max-width: 900px) {
+  .training-photo--sp { display: block; margin: 28px 0 0; }
+  .training-photo--pc { display: none; }
+}
