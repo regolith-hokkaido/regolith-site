@@ -1848,3 +1848,6 @@ body.page-in { animation: pageIn .9s cubic-bezier(.2,.8,.2,1) both; }
   .training-photo--sp { display: block; margin: 28px 0 0; }
   .training-photo--pc { display: none; }
 }
+
+/* スマホでの研修動画を少し小さく */
+@media (max-width: 600px) { .video-block__media { max-width: 260px; } }
