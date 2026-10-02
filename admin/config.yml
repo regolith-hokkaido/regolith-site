@@ -30,4 +30,4 @@ collections:
               - { name: "tag", label: "分類", widget: "select", options: ["お知らせ", "採用", "施工事例", "休業日"], default: "お知らせ" }
               - { name: "text", label: "本文", widget: "text" }
               - { name: "linkText", label: "リンクの文字（任意）", widget: "string", required: false }
-              - { name: "linkUrl", label: "リンク先（任意）", widget: "string", required: false, hint: "例: contact.html?type=partner" }
+              - { name: "linkUrl", label: "リンク先（任意）", widget: "string", required: false, hint: "例: /contact?type=partner" }
