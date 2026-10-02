@@ -19,13 +19,13 @@
 | robots.txt | 検索エンジンの巡回を許可。管理画面（/admin/）だけ除外 |
 | スマホ対応 | 全ページでスマホ表示を確認済み（Googleはスマホ表示を基準に評価します） |
 | 画像 | 説明文（alt）付き。ファイルサイズも圧縮済み |
+| 正規URL | 各ページにcanonicalタグを設定。サイト内リンクも `/company` 形式に統一し、`.html` 付きのURLは正規URLへ転送（_redirects） |
+| SNSシェア画像 | og:image を絶対URLで設定 |
+| sitemap.xml | 作成し robots.txt に記載。Search Console にも送信済み |
+| Search Console | 登録・所有権確認済み |
+| よくある質問 | `/faq` を追加（お客様向け10問・営業パートナー向け8問、構造化データ付き） |
 
-**まだできていないこと**（公開URLが決まってから設定します）
-
-- 各ページのcanonical（正規URL）タグ
-- SNSシェア画像（og:image）の絶対URL化
-- sitemap.xml の作成と robots.txt への記載
-- Google Search Console への登録
+> **更新回数に注意**：Netlify無料プランは本番公開が月20回まで（毎月21日リセット）。修正はまとめて1回で公開します。
 
 ---
 
