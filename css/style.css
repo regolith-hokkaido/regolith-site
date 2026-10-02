@@ -909,6 +909,7 @@ select.input { appearance: none; background-image: url("data:image/svg+xml,%3Csv
 .faq__item summary::after { content: ""; position: absolute; right: 26px; top: 50%; width: 10px; height: 10px; border-right: 3px solid var(--pink); border-bottom: 3px solid var(--pink); transform: translateY(-70%) rotate(45deg); transition: transform .25s; }
 .faq__item[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
 .faq__item p { padding: 0 28px 24px 64px; color: var(--ink-soft); line-height: 1.9; }
+.faq__item p a { display: inline-block; margin-top: 6px; color: var(--pink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 600px) {
   .faq__item summary { padding: 18px 48px 18px 54px; font-size: 16px; }
   .faq__item summary::before { left: 16px; top: 16px; }
