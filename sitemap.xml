@@ -2,12 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://regolith-hokkaido.netlify.app/</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-10-14</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://regolith-hokkaido.netlify.app/business</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-10-14</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -32,12 +32,22 @@
   </url>
   <url>
     <loc>https://regolith-hokkaido.netlify.app/recruit</loc>
-    <lastmod>2026-10-02</lastmod>
+    <lastmod>2026-10-14</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://regolith-hokkaido.netlify.app/faq</loc>
     <lastmod>2026-10-02</lastmod>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://regolith-hokkaido.netlify.app/solar-sales</loc>
+    <lastmod>2026-10-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://regolith-hokkaido.netlify.app/sidejob</loc>
+    <lastmod>2026-10-14</lastmod>
+    <priority>0.8</priority>
   </url>
 </urlset>
