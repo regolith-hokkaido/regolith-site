@@ -1878,3 +1878,9 @@ h2.sec-head__ja { margin-bottom: 0; }
   .cta__title, .about__title, .sub-title { text-wrap: balance; }
   .page-hero__title { font-size: 24px; }
 }
+
+/* 7訓（セールスアカデミー版）：見出しが長いので、見出しの下に説明文を置く */
+.creed--7 .creed__item { display: block; padding: 22px 0; }
+.creed--7 .creed__word { white-space: normal; font-size: clamp(19px, 1.8vw, 22px); letter-spacing: .04em; line-height: 1.45; margin-bottom: 8px; }
+.creed--7 .creed__word small { display: block; margin-bottom: 4px; font-size: 13px; letter-spacing: .2em; }
+.creed--7 .creed__text { padding-top: 0; }
